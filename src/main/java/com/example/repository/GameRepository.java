@@ -5,14 +5,21 @@ import java.util.List;
 import java.util.Optional;
 import java.util.logging.Logger;
 
+import org.springframework.stereotype.Repository;
+
 import com.example.model.Games;
 
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+
+@Repository // Puede usarse esta etiqueta o la de Component que es más global pero esta tiene tipo Repository o Service
 public class GameRepository {
     
     private List<Games> games = new ArrayList<Games>();
     private int nextId = 1;
     private Logger logger = Logger.getLogger(GameRepository.class.getName());
 
+    @PostConstruct
     public void init() {
         logger.info("GameRepository initialized");
         logger.info("Connecting to the game database...");
@@ -77,6 +84,7 @@ public class GameRepository {
         return false;
     }
 
+    @PreDestroy
     public void destroy() {
         logger.info("GameRepository destroyed");
         logger.info("Disconnecting from the game database...");

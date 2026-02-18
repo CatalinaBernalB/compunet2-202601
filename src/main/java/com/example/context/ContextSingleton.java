@@ -8,7 +8,7 @@ public class ContextSingleton {
     private static ContextSingleton instance;
     private ApplicationContext context;
     
-    private ContextSingleton() {
+    private ContextSingleton(){
         this.context = new ClassPathXmlApplicationContext("applicationContext.xml");
     }
     

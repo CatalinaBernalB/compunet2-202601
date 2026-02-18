@@ -4,6 +4,10 @@ import com.example.model.Games;
 import com.example.repository.GameRepository;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service("GameService")
 public class GameService {
     
     private GameRepository gameRepository;
@@ -12,9 +16,13 @@ public class GameService {
     //     this.gameRepository = gameRepository;
     // }
 
+    
     public GameService() {
     }
 
+
+    //Notación de auto enlazado únicamente para inyección por setter
+    @Autowired
     public void setGameRepository(GameRepository gameRepository) {
         this.gameRepository = gameRepository;
     }
